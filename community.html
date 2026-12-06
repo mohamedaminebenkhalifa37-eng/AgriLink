@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Communauté — AgriLink</title>
+<meta name="description" content="Communauté AgriLink : posez vos questions aux agriculteurs et aux experts, publiez des annonces d'achat, de location de matériel ou de terres, et trouvez des offres d'emploi agricole près de chez vous.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="community.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+</defs></svg>
+<header class="hd"><div class="wrap"><a class="brand" href="index.html" aria-label="AgriLink"><img src="logo-mark.svg" alt=""><span class="brand-t"><span class="brand-n">Agri<b>Link</b></span><span class="brand-s"><span data-i="tag">Tout pour une agriculture plus simple</span></span></span></a>
+<nav class="nav" id="nav" aria-label="Navigation"><a href="index.html"><span data-i="nav_home">Accueil</span></a><a href="location.html"><span data-i="nav_loc">Location de matériel</span></a><a href="services.html"><span data-i="nav_srv">Services agricoles</span></a><a href="marketplace.html"><span data-i="nav_mkt">Marketplace</span></a><a href="index.html#apropos"><span data-i="nav_about">À propos</span></a><a href="index.html#contact"><span data-i="nav_contact">Contact</span></a></nav>
+<div class="hd-r"><button class="lang" id="lang" type="button" aria-label="Langue / اللغة">EN</button><a class="ibtn" href="compte.html" aria-label="Compte"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></a><a class="btn" href="connexion.html" id="loginBtn"><span data-i="login">Se connecter</span></a><button class="burger" id="burger" aria-label="Menu" type="button">☰</button></div></div></header>
+
+<main class="cm wrap">
+  <section class="cm-hero">
+    <div><h1 id="t_h1"></h1><p id="t_lead"></p></div>
+    <button class="btn" id="newBtn" type="button"></button>
+  </section>
+
+  <div class="cm-tabs" id="tabs" role="tablist"></div>
+
+  <form class="cm-filter" id="flt">
+    <input id="fq" type="search">
+    <select id="fg"></select>
+    <button class="btn o" type="button" id="near"></button>
+    <select id="fr"><option value="10">10 km</option><option value="25" selected>25 km</option><option value="50">50 km</option><option value="100">100 km</option></select>
+  </form>
+  <p class="cm-note" id="locNote" hidden></p>
+
+  <div id="feed" class="cm-feed" aria-live="polite"></div>
+</main>
+
+<!-- new post -->
+<div class="md" id="pm" role="dialog" aria-modal="true"><div class="box cm-box">
+  <button class="x" id="pmX" aria-label="×">×</button><h2 id="pmT" style="margin-top:0"></h2>
+  <form class="f" id="pf">
+    <div><label id="l_kind"></label><select name="kind" id="pk"></select></div>
+    <div><label id="l_title"></label><input name="title" required minlength="4" maxlength="180"></div>
+    <div><label id="l_body"></label><textarea name="body" required minlength="5" maxlength="4000" rows="5"></textarea></div>
+    <div class="two" id="priceRow"><div><label id="l_price"></label><input name="price" type="number" min="0" step="0.01"></div>
+      <div><label id="l_unit"></label><select name="price_unit" id="pu"></select></div></div>
+    <div class="two"><div><label id="l_gov"></label><select name="gov" id="pg"></select></div>
+      <div><label id="l_phone"></label><input name="phone" type="tel" pattern="[0-9 +]{8,15}"></div></div>
+    <div class="cm-loc"><button class="btn o" type="button" id="useLoc"></button><span id="locState"></span>
+      <input type="hidden" name="lat" id="plat"><input type="hidden" name="lng" id="plng"></div>
+    <div><label id="l_img"></label><input name="image" type="file" accept="image/jpeg,image/png,image/webp"></div>
+    <button class="btn" type="submit" id="pSend"></button><div class="note" id="pNote"></div>
+  </form></div></div>
+
+<!-- post detail -->
+<div class="md" id="dm" role="dialog" aria-modal="true"><div class="box cm-box"><button class="x" id="dmX" aria-label="×">×</button><div id="detail"></div></div></div>
+
+<script src="i18n.js"></script><script src="app.js"></script><script src="community.js"></script>
+</body></html>

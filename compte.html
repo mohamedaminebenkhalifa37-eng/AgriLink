@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon compte — AgriLink</title><meta name="description" content="Gérez vos annonces AgriLink.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.acc{max-width:900px;margin:40px auto;padding:0 16px}.acc .box{max-width:none;margin-bottom:22px}.acc table{width:100%;border-collapse:collapse}.acc td,.acc th{padding:9px;border-bottom:1px solid #e2e8dc;text-align:start}.acc td img{width:44px;height:44px;object-fit:cover;border-radius:8px}.st{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#fff1d6}.st.published{background:#d9f2d4}.st.rejected,.st.hidden{background:#f8dcd8}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}</style></head>
+<body><header class="hd"><div class="wrap"><a class="brand" href="index.html" aria-label="AgriLink"><img src="logo-mark.svg" alt=""><span class="brand-t"><span class="brand-n">Agri<b>Link</b></span></span></a>
+<div class="hd-r"><button class="lang" id="lang" type="button">EN</button><a class="btn" href="index.html" id="home">Accueil</a></div></div></header>
+<main class="acc">
+<div class="box"><div class="top"><h1 id="hello" style="margin:0;font-size:24px"></h1><button class="btn" id="out" type="button"></button></div></div>
+<div class="box"><h2 id="tNew" style="margin-top:0"></h2>
+<form class="f" id="fl" enctype="multipart/form-data">
+ <div class="two"><div><label id="lType"></label><select name="type" id="ty"><option value="location"></option><option value="service"></option><option value="market"></option></select></div>
+ <div><label id="lCat"></label><select name="category" id="ct"></select></div></div>
+ <div><label id="lName"></label><input name="name" required maxlength="180"></div>
+ <div><label id="lDesc"></label><textarea name="description" required maxlength="2000"></textarea></div>
+ <div class="two"><div><label id="lPrice"></label><input name="price" type="number" min="0" step="0.01" required></div>
+ <div><label id="lUnit"></label><select name="unit"><option value="pc"></option><option value="day"></option><option value="ha"></option><option value="trip"></option><option value="from"></option></select></div></div>
+ <div><label id="lImg"></label><input name="image" type="file" accept="image/jpeg,image/png,image/webp"></div>
+ <button class="btn" type="submit" id="bSend"></button><div class="note" id="nt"></div>
+</form></div>
+<div class="box"><h2 id="tMine" style="margin-top:0"></h2><div id="mine"></div></div>
+</main>
+<script>
+(function(){
+var L=localStorage.getItem('agLang')||'fr';
+var T={fr:{hello:'Bonjour',out:'Déconnexion',tNew:'Publier une annonce',lType:'Type',lCat:'Catégorie',lName:'Titre',lDesc:'Description',lPrice:'Prix (DT)',lUnit:'Unité',lImg:'Photo (JPG/PNG/WebP, 3 Mo max)',send:'Envoyer pour validation',tMine:'Mes annonces',home:'Accueil',sent:'Annonce envoyée. Elle sera visible après validation.',live:'Annonce publiée.',err:'Erreur, vérifiez les champs.',none:'Aucune annonce.',
+ types:{location:'Location',service:'Service',market:'Marketplace'},cats:{location:'Location',service:'Service',chimie:'Chimique',engrais:'Engrais',semences:'Semences',outils:'Outils'},units:{pc:'Pièce',day:'/ jour',ha:'/ ha',trip:'/ trajet',from:'À partir de'},st:{pending:'En attente',published:'Publié',rejected:'Refusé',hidden:'Masqué'}},
+en:{hello:'Hello',out:'Log out',tNew:'Post a listing',lType:'Type',lCat:'Category',lName:'Title',lDesc:'Description',lPrice:'Price (TND)',lUnit:'Unit',lImg:'Photo (JPG/PNG/WebP, 3 MB max)',send:'Submit for review',tMine:'My listings',home:'Home',sent:'Listing submitted. It will appear after review.',live:'Listing published.',err:'Error, please check the fields.',none:'No listings yet.',
+ types:{location:'Rental',service:'Service',market:'Marketplace'},cats:{location:'Rental',service:'Service',chimie:'Chemical',engrais:'Fertiliser',semences:'Seeds',outils:'Tools'},units:{pc:'Per piece',day:'/ day',ha:'/ ha',trip:'/ trip',from:'From'},st:{pending:'Pending',published:'Published',rejected:'Rejected',hidden:'Hidden'}},
+ar:{hello:'مرحبا',out:'خروج',tNew:'انشر إعلان',lType:'النوع',lCat:'الصنف',lName:'العنوان',lDesc:'الوصف',lPrice:'الثمن (د.ت)',lUnit:'الوحدة',lImg:'صورة (JPG/PNG/WebP، 3 م.ب)',send:'ابعث للمراجعة',tMine:'إعلاناتي',home:'الرئيسية',sent:'الإعلان تبعث. باش يظهر بعد المراجعة.',live:'الإعلان تنشر.',err:'خطأ، ثبّت في الحقول.',none:'ما فماش إعلانات.',
+ types:{location:'كراء',service:'خدمة',market:'السوق'},cats:{location:'كراء',service:'خدمة',chimie:'كيميائي',engrais:'سماد',semences:'بذور',outils:'أدوات'},units:{pc:'للقطعة',day:'/ نهار',ha:'/ هكتار',trip:'/ سفرة',from:'ابتداء من'},st:{pending:'في الانتظار',published:'منشور',rejected:'مرفوض',hidden:'مخفي'}}};
+var C={location:['location'],service:['service'],market:['chimie','engrais','semences','outils']};
+var $=function(s){return document.querySelector(s)},t=function(){return T[L]},user=null;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fillOpts(sel,map){[].forEach.call(sel.options,function(o){o.textContent=map[o.value]})}
+function cats(){var s=$('#ct');s.innerHTML=C[$('#ty').value].map(function(c){return '<option value="'+c+'">'+t().cats[c]+'</option>'}).join('')}
+function ui(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ ['tNew','lType','lCat','lName','lDesc','lPrice','lUnit','lImg'].forEach(function(k){$('#'+k).textContent=t()[k]});
+ $('#out').textContent=t().out;$('#bSend').textContent=t().send;$('#tMine').textContent=t().tMine;$('#home').textContent=t().home;$('#lang').textContent=L==='fr'?'EN':L==='en'?'عربي':'FR';
+ if(user)$('#hello').textContent=t().hello+', '+user.full_name;
+ fillOpts($('#ty'),t().types);fillOpts($('[name=unit]'),t().units);cats();mine()}
+function mine(){fetch('api/listing.php',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(a){
+ if(!Array.isArray(a)||!a.length){$('#mine').textContent=t().none;return}
+ $('#mine').innerHTML='<table>'+a.map(function(p){return '<tr><td><img src="images/'+encodeURI(p.image)+'" alt=""></td><td><b>'+esc(p.name_fr)+'</b><br><small>'+t().types[p.type]+' · '+p.price+'</small></td><td><span class="st '+p.status+'">'+t().st[p.status]+'</span></td></tr>'}).join('')+'</table>'})}
+$('#ty').onchange=cats;
+$('#lang').onclick=function(){L=L==='fr'?'en':L==='en'?'ar':'fr';localStorage.setItem('agLang',L);ui()};
+$('#out').onclick=function(){fetch('api/auth.php?a=logout',{method:'POST',credentials:'same-origin'}).then(function(){location.href='connexion.html'})};
+$('#fl').onsubmit=function(e){e.preventDefault();var n=$('#nt');
+ fetch('api/listing.php',{method:'POST',body:new FormData(this),credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){
+  n.textContent=j.ok?(j.status==='published'?t().live:t().sent):t().err;n.style.display='block';if(j.ok){$('#fl').reset();cats();mine()}})};
+fetch('api/auth.php?a=me',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){if(!j.user){location.href='connexion.html';return}user=j.user;ui()});
+})();
+</script></body></html>

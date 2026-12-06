@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="AgriLink AI Assistant Logo Mark">
+  <defs>
+    <radialGradient id="screenGrad" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#22685F" />
+      <stop offset="100%" stop-color="#0D3B36" />
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#76B82A" />
+      <stop offset="100%" stop-color="#3E822B" />
+    </linearGradient>
+    <filter id="eyeGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  
+  <circle cx="128" cy="128" r="118" fill="#FFFFFF" stroke="#0E423B" stroke-width="9" />
+  <circle cx="128" cy="128" r="109" fill="none" stroke="#6FB32B" stroke-width="4.5" />
+
+  
+  <g stroke="#0E423B" stroke-width="2.5" fill="none" opacity="0.8">
+    <path d="M 52 58 L 70 72 L 62 94" />
+    <path d="M 204 58 L 186 72 L 194 94" />
+  </g>
+  <circle cx="52" cy="58" r="5" fill="#0E423B" />
+  <circle cx="70" cy="72" r="4.5" fill="#6FB32B" />
+  <circle cx="204" cy="58" r="5" fill="#0E423B" />
+  <circle cx="186" cy="72" r="4.5" fill="#6FB32B" />
+  <circle cx="30" cy="136" r="5" fill="#0E423B" />
+  <circle cx="226" cy="136" r="5" fill="#0E423B" />
+  <circle cx="128" cy="236" r="6" fill="#0E423B" />
+
+  
+  <rect x="74" y="64" width="14" height="28" rx="7" fill="#6FB32B" stroke="#0E423B" stroke-width="4" />
+  <rect x="168" y="64" width="14" height="28" rx="7" fill="#6FB32B" stroke="#0E423B" stroke-width="4" />
+
+  
+  <circle cx="128" cy="78" r="38" fill="#E9F2F0" stroke="#0E423B" stroke-width="5.5" />
+  <path d="M 101 51 L 108 58 M 155 51 L 148 58 M 101 105 L 108 98 M 155 105 L 148 98" stroke="#0E423B" stroke-width="3" stroke-linecap="round" />
+
+  
+  <circle cx="128" cy="78" r="27" fill="url(#screenGrad)" stroke="#0E423B" stroke-width="3.5" />
+
+  
+  <g filter="url(#eyeGlow)">
+    <rect x="113" y="69" width="9" height="13" rx="4.5" fill="#A8F070" />
+    <rect x="134" y="69" width="9" height="13" rx="4.5" fill="#A8F070" />
+    <path d="M 121 89 Q 128 94 135 89" stroke="#A8F070" stroke-width="3.2" fill="none" stroke-linecap="round" />
+  </g>
+
+  
+  <path d="M 128 122 C 102 108, 72 110, 56 120 C 76 133, 103 136, 128 127 Z" fill="url(#leafGrad)" />
+  <path d="M 128 122 C 154 108, 184 110, 200 120 C 180 133, 153 136, 128 127 Z" fill="url(#leafGrad)" />
+  <path d="M 70 120 Q 96 119 119 125" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8" />
+  <path d="M 186 120 Q 160 119 137 125" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8" />
+
+  
+  <text x="128" y="166" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Arial, sans-serif" font-size="38" font-weight="800" fill="#174A24" letter-spacing="-0.8">
+    AgriLink
+  </text>
+  
+  <path d="M 164 132 C 169 126, 176 128, 177 134 C 172 136, 167 135, 164 132 Z" fill="#6FB32B" />
+
+  
+  <text x="128" y="187" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#123F2A" letter-spacing="2.2">
+    AI ASSISTANT
+  </text>
+
+  
+  <path d="M 62 192 Q 128 220 194 192" stroke="#0E423B" stroke-width="4.5" fill="none" stroke-linecap="round" />
+  <path d="M 88 212 C 112 196, 144 196, 168 212 C 146 221, 110 221, 88 212 Z" fill="#6FB32B" />
+  <path d="M 98 213 Q 128 206 158 213" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.85" />
+</svg>

@@ -1,0 +1,85 @@
+/* AgriLink AI Assistant — ai-agent.css (prefix .ala- to avoid conflicts with style.css / community.css) */
+#ala-root{--ala-g:#0a7d51;--ala-gd:#075f3b;--ala-lime:#8dc63f;--ala-ink:#14283a;--ala-mut:#5a6b78;--ala-line:#e2e8e2;--ala-soft:#eaf4ec;
+  position:fixed;right:20px;bottom:20px;z-index:80;font-family:Manrope,"Segoe UI",Arial,sans-serif;direction:ltr;color:var(--ala-ink)}
+#ala-root *{box-sizing:border-box}
+
+/* floating button */
+.ala-fab{display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;padding:0;cursor:pointer;
+  background:transparent;color:var(--ala-ink);font:inherit;transition:transform .2s}
+.ala-fab:hover{transform:translateY(-2px)}
+.ala-fab:focus-visible,.ala-hb:focus-visible,.ala-chip:focus-visible,.ala-send:focus-visible,.ala-msg-action:focus-visible,.ala-edit-button:focus-visible{outline:3px solid var(--ala-lime);outline-offset:2px}
+.ala-fab-img{width:104px;height:104px;border:3px solid #0e423b;border-radius:50%;background:#fff;object-fit:contain;padding:3px;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.2);flex:none}
+.ala-fab.ala-hide{display:none}
+
+/* panel */
+.ala-panel{position:absolute;right:0;bottom:0;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 40px);
+  display:none;flex-direction:column;background:#fff;border:1px solid var(--ala-line);border-radius:20px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(10,40,30,.28)}
+.ala-panel.open{display:flex;animation:ala-pop .3s cubic-bezier(.2,.8,.2,1)}
+.ala-head{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;background:linear-gradient(120deg,var(--ala-gd),var(--ala-g))}
+.ala-av{width:50px;height:50px;border:2px solid #fff;border-radius:50%;background:#fff;object-fit:contain;padding:1px;box-shadow:0 0 0 2px rgba(141,198,63,.8),0 2px 8px rgba(0,0,0,.18);flex:none}
+.ala-ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.ala-ttl strong{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ala-sub{font-size:12px;opacity:.9}
+.ala-sub::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ala-lime);margin-inline-end:6px}
+.ala-hb{width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:background .2s}
+.ala-hb:hover{background:rgba(255,255,255,.3)}
+
+/* messages */
+.ala-log{flex:1;overflow-y:auto;padding:14px;background:#f6f7f2;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.ala-msg{position:relative;max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;animation:ala-in .25s ease-out}
+.ala-tx{white-space:pre-wrap}
+.ala-bot{align-self:flex-start;background:#fff;border:1px solid var(--ala-line);border-bottom-left-radius:5px}
+.ala-user{align-self:flex-end;background:var(--ala-g);color:#fff;border-bottom-right-radius:5px}
+.ala-rtl{font-family:Cairo,Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;text-align:right}
+.ala-bot.ala-rtl{border-bottom-left-radius:16px;border-bottom-right-radius:5px}
+.ala-user.ala-rtl{border-bottom-right-radius:16px;border-bottom-left-radius:5px}
+.ala-user-turn{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:2px;width:fit-content;max-width:88%;direction:ltr}
+.ala-user-turn .ala-user{align-self:auto;max-width:100%}
+.ala-msg-actions{align-self:stretch;display:flex;justify-content:flex-start;gap:5px;opacity:0;transition:opacity .15s}
+.ala-user-turn:hover .ala-msg-actions,.ala-user-turn:focus-within .ala-msg-actions{opacity:1}
+.ala-msg-action{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ala-mut);cursor:pointer;transition:background .15s,color .15s}
+.ala-msg-action:hover{background:var(--ala-soft);color:var(--ala-gd)}
+.ala-msg-action.ala-copied{background:var(--ala-soft);color:var(--ala-gd)}
+.ala-msg-action.ala-copy-error{background:#fff0eb;color:#a33}
+.ala-edit{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ala-edit-area{width:100%;min-height:72px;max-height:160px;resize:vertical;border:1px solid #d5e4d7;border-radius:10px;padding:9px 10px;background:#fff;color:var(--ala-ink);font:inherit;font-size:14px;line-height:1.45;outline:0}
+.ala-edit-area:focus{border-color:var(--ala-lime);box-shadow:0 0 0 2px rgba(141,198,63,.25)}
+.ala-edit-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+.ala-edit-button{min-height:32px;padding:5px 11px;border:1px solid rgba(255,255,255,.58);border-radius:8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.ala-edit-save{background:#fff;color:var(--ala-gd)}
+.ala-edit-cancel{background:rgba(255,255,255,.12);color:#fff}
+.ala-edit-button:disabled{opacity:.55;cursor:wait}
+.ala-edit-error{color:#fff0eb;font-size:12px}
+.ala-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ala-link{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--ala-soft);color:var(--ala-gd);font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid #cfe6d6;transition:.2s}
+.ala-link:hover{background:var(--ala-g);color:#fff;border-color:var(--ala-g)}
+.ala-chips{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;max-width:96%}
+.ala-chip{border:1.5px solid var(--ala-g);background:#fff;color:var(--ala-g);border-radius:99px;padding:6px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.ala-chip:hover{background:var(--ala-g);color:#fff}
+
+/* typing */
+.ala-typing{display:flex;gap:5px;padding:13px 15px}
+.ala-typing span{width:7px;height:7px;border-radius:50%;background:var(--ala-g);opacity:.4;animation:ala-dot 1.1s infinite}
+.ala-typing span:nth-child(2){animation-delay:.15s}.ala-typing span:nth-child(3){animation-delay:.3s}
+
+/* input */
+.ala-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ala-line);background:#fff}
+.ala-in{flex:1;min-width:0;border:1px solid var(--ala-line);border-radius:99px;padding:11px 16px;font:inherit;font-size:14px;color:var(--ala-ink);background:#fff;outline:0;transition:.2s}
+.ala-in:focus{border-color:var(--ala-g);box-shadow:0 0 0 3px rgba(10,125,81,.15)}
+.ala-send{border:0;border-radius:99px;padding:0 18px;background:var(--ala-g);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:.2s}
+.ala-send:hover{background:var(--ala-gd)}
+
+@keyframes ala-pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes ala-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ala-dot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-5px);opacity:1}}
+
+/* mobile: full-width bottom sheet */
+@media(max-width:520px){
+  #ala-root{right:12px;bottom:12px}
+  .ala-panel{position:fixed;right:0;bottom:0;left:0;width:100%;max-width:100%;height:88vh;max-height:none;border-radius:20px 20px 0 0}
+  .ala-fab-img{width:80px;height:80px}
+  .ala-msg-actions{opacity:1}
+}
+@media(hover:none){.ala-msg-actions{opacity:1}}
+@media(prefers-reduced-motion:reduce){#ala-root *{animation:none!important;transition:none!important}.ala-log{scroll-behavior:auto}}
